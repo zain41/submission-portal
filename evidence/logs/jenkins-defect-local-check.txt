@@ -1,0 +1,34 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Zain Ali Khan\Desktop\submission_portal\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.14.9', 'Platform': 'Windows-11-10.0.26200-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'json-report': '1.5.0', 'metadata': '3.1.1'}}
+rootdir: C:\Users\Zain Ali Khan\Desktop\submission_portal
+plugins: json-report-1.5.0, metadata-3.1.1
+collecting ... collected 3 items
+
+test_app.py::test_valid_submission PASSED                                [ 33%]
+test_app.py::test_missing_registration_number PASSED                     [ 66%]
+test_app.py::test_invalid_url FAILED                                     [100%]
+
+================================== FAILURES ===================================
+______________________________ test_invalid_url _______________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_invalid_url(client):
+        response = client.post('/', data={
+            'name': 'Ali',
+            'reg_no': 'CSC-001',
+            'title': 'Lab 1',
+            'url': 'not-a-real-url' # Invalid!
+        })
+
+        # Check that it was rejected and not saved
+>       assert b'Invalid submission URL' in response.data
+E       assert b'Invalid submission URL' in b'<!doctype html>\n<html lang=en>\n<title>Redirecting...</title>\n<h1>Redirecting...</h1>\n<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.\n'
+E        +  where b'<!doctype html>\n<html lang=en>\n<title>Redirecting...</title>\n<h1>Redirecting...</h1>\n<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.\n' = <WrapperTestResponse 189 bytes [302 FOUND]>.data
+
+test_app.py:47: AssertionError
+=========================== short test summary info ===========================
+FAILED test_app.py::test_invalid_url - assert b'Invalid submission URL' in b'...
+========================= 1 failed, 2 passed in 0.40s =========================
