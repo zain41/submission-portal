@@ -1,0 +1,237 @@
+Started by an SCM change
+Obtained Jenkinsfile from git https://github.com/zain41/submission-portal.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on sp23-bcs-015-linux in /home/jenkins/agent/workspace/sp23-bcs-015-assignment-pipeline
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Fetching changes from the remote Git repository
+ > git rev-parse --resolve-git-dir /home/jenkins/agent/workspace/sp23-bcs-015-assignment-pipeline/.git # timeout=10
+ > git config remote.origin.url https://github.com/zain41/submission-portal.git # timeout=10
+Fetching upstream changes from https://github.com/zain41/submission-portal.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/zain41/submission-portal.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Checking out Revision 7832fe3af1e0c3928686402ede8c58d013d89aa6 (refs/remotes/origin/main)
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 7832fe3af1e0c3928686402ede8c58d013d89aa6 # timeout=10
+Commit message: "Intentionally break URL validation for Jenkins failure test"
+ > git rev-list --no-walk 29ddba2e7959350ac41a9ec7ddbebfe5f961e6d7 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+[2026-12-15T15:07:31.742Z] Selected Git installation does not exist. Using Default
+[2026-12-15T15:07:31.743Z] The recommended git tool is: NONE
+[2026-12-15T15:07:31.747Z] No credentials specified
+[2026-12-15T15:07:31.754Z] Fetching changes from the remote Git repository
+[2026-12-15T15:07:31.750Z]  > git rev-parse --resolve-git-dir /home/jenkins/agent/workspace/sp23-bcs-015-assignment-pipeline/.git # timeout=10
+[2026-12-15T15:07:31.759Z]  > git config remote.origin.url https://github.com/zain41/submission-portal.git # timeout=10
+[2026-12-15T15:07:31.764Z] Fetching upstream changes from https://github.com/zain41/submission-portal.git
+[2026-12-15T15:07:31.765Z]  > git --version # timeout=10
+[2026-12-15T15:07:31.768Z]  > git --version # 'git version 2.47.3'
+[2026-12-15T15:07:31.768Z]  > git fetch --tags --force --progress -- https://github.com/zain41/submission-portal.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-15T15:07:41.274Z]  > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+[2026-12-15T15:07:41.284Z] Checking out Revision 7832fe3af1e0c3928686402ede8c58d013d89aa6 (refs/remotes/origin/main)
+[2026-12-15T15:07:41.308Z] Commit message: "Intentionally break URL validation for Jenkins failure test"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Environment Check)
+[Pipeline] echo
+[2026-12-15T15:07:41.447Z] Job Name: sp23-bcs-015-assignment-pipeline
+[Pipeline] echo
+[2026-12-15T15:07:41.468Z] Build Number: 2
+[Pipeline] echo
+[2026-12-15T15:07:41.490Z] Agent Name: sp23-bcs-015-linux
+[Pipeline] sh
+[2026-12-15T15:07:41.793Z] + python3 --version
+[2026-12-15T15:07:41.793Z] Python 3.13.5
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Install Dependencies)
+[Pipeline] sh
+[2026-12-15T15:07:42.235Z] + python3 -m venv .venv
+[2026-12-15T15:07:41.287Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-15T15:07:41.293Z]  > git checkout -f 7832fe3af1e0c3928686402ede8c58d013d89aa6 # timeout=10
+[2026-12-15T15:07:44.800Z] + .venv/bin/python -m pip install --upgrade pip
+[2026-12-15T15:07:44.801Z] Requirement already satisfied: pip in ./.venv/lib/python3.13/site-packages (26.3.1)
+[2026-12-15T15:07:44.801Z] + .venv/bin/pip install -r requirements.txt
+[2026-12-15T15:07:45.370Z] Requirement already satisfied: flask in ./.venv/lib/python3.13/site-packages (from -r requirements.txt (line 1)) (3.1.3)
+[2026-12-15T15:07:45.370Z] Requirement already satisfied: pytest in ./.venv/lib/python3.13/site-packages (from -r requirements.txt (line 2)) (9.2.0)
+[2026-12-15T15:07:45.370Z] Requirement already satisfied: pytest-json-report in ./.venv/lib/python3.13/site-packages (from -r requirements.txt (line 3)) (1.5.0)
+[2026-12-15T15:07:45.370Z] Requirement already satisfied: blinker>=1.9.0 in ./.venv/lib/python3.13/site-packages (from flask->-r requirements.txt (line 1)) (1.9.0)
+[2026-12-15T15:07:45.370Z] Requirement already satisfied: click>=8.1.3 in ./.venv/lib/python3.13/site-packages (from flask->-r requirements.txt (line 1)) (8.5.1)
+[2026-12-15T15:07:45.370Z] Requirement already satisfied: itsdangerous>=2.2.0 in ./.venv/lib/python3.13/site-packages (from flask->-r requirements.txt (line 1)) (2.2.0)
+[2026-12-15T15:07:45.370Z] Requirement already satisfied: jinja2>=3.1.2 in ./.venv/lib/python3.13/site-packages (from flask->-r requirements.txt (line 1)) (3.1.6)
+[2026-12-15T15:07:45.370Z] Requirement already satisfied: markupsafe>=2.1.1 in ./.venv/lib/python3.13/site-packages (from flask->-r requirements.txt (line 1)) (3.0.4)
+[2026-12-15T15:07:45.370Z] Requirement already satisfied: werkzeug>=3.1.0 in ./.venv/lib/python3.13/site-packages (from flask->-r requirements.txt (line 1)) (3.1.9)
+[2026-12-15T15:07:45.370Z] Requirement already satisfied: iniconfig>=2 in ./.venv/lib/python3.13/site-packages (from pytest->-r requirements.txt (line 2)) (2.3.1)
+[2026-12-15T15:07:45.370Z] Requirement already satisfied: packaging>=24 in ./.venv/lib/python3.13/site-packages (from pytest->-r requirements.txt (line 2)) (26.4)
+[2026-12-15T15:07:45.370Z] Requirement already satisfied: pluggy<2,>=1.6 in ./.venv/lib/python3.13/site-packages (from pytest->-r requirements.txt (line 2)) (1.7.0)
+[2026-12-15T15:07:45.370Z] Requirement already satisfied: pygments>=2.15 in ./.venv/lib/python3.13/site-packages (from pytest->-r requirements.txt (line 2)) (2.21.0)
+[2026-12-15T15:07:45.370Z] Requirement already satisfied: pytest-metadata in ./.venv/lib/python3.13/site-packages (from pytest-json-report->-r requirements.txt (line 3)) (3.1.1)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] catchError
+[Pipeline] {
+[Pipeline] sh
+[2026-12-15T15:07:46.102Z] + .venv/bin/pytest -v --junitxml=junit.xml
+[2026-12-15T15:07:46.363Z] ============================= test session starts ==============================
+[2026-12-15T15:07:46.363Z] platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/jenkins/agent/workspace/sp23-bcs-015-assignment-pipeline/.venv/bin/python
+[2026-12-15T15:07:46.363Z] cachedir: .pytest_cache
+[2026-12-15T15:07:46.363Z] metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'metadata': '3.1.1', 'json-report': '1.5.0'}, 'CI': 'true', 'BUILD_NUMBER': '2', 'BUILD_ID': '2', 'BUILD_URL': 'http://localhost:8080/job/sp23-bcs-015-assignment-pipeline/2/', 'NODE_NAME': 'sp23-bcs-015-linux', 'JOB_NAME': 'sp23-bcs-015-assignment-pipeline', 'BUILD_TAG': 'jenkins-sp23-bcs-015-assignment-pipeline-2', 'EXECUTOR_NUMBER': '0', 'JENKINS_URL': 'http://localhost:8080/', 'JAVA_HOME': '/opt/java/openjdk', 'WORKSPACE': '/home/jenkins/agent/workspace/sp23-bcs-015-assignment-pipeline', 'GIT_COMMIT': '7832fe3af1e0c3928686402ede8c58d013d89aa6', 'GIT_URL': 'https://github.com/zain41/submission-portal.git', 'GIT_BRANCH': 'origin/main'}
+[2026-12-15T15:07:46.363Z] rootdir: /home/jenkins/agent/workspace/sp23-bcs-015-assignment-pipeline
+[2026-12-15T15:07:46.363Z] plugins: metadata-3.1.1, json-report-1.5.0
+[2026-12-15T15:07:46.363Z] collecting ... collected 3 items
+[2026-12-15T15:07:46.363Z] 
+[2026-12-15T15:07:46.363Z] test_app.py::test_valid_submission PASSED                                [ 33%]
+[2026-12-15T15:07:46.363Z] test_app.py::test_missing_registration_number PASSED                     [ 66%]
+[2026-12-15T15:07:46.625Z] test_app.py::test_invalid_url FAILED                                     [100%]
+[2026-12-15T15:07:46.625Z] 
+[2026-12-15T15:07:46.625Z] =================================== FAILURES ===================================
+[2026-12-15T15:07:46.625Z] _______________________________ test_invalid_url _______________________________
+[2026-12-15T15:07:46.626Z] 
+[2026-12-15T15:07:46.626Z] client = <FlaskClient <Flask 'app'>>
+[2026-12-15T15:07:46.626Z] 
+[2026-12-15T15:07:46.626Z]     def test_invalid_url(client):
+[2026-12-15T15:07:46.626Z]         response = client.post('/', data={
+[2026-12-15T15:07:46.626Z]             'name': 'Ali',
+[2026-12-15T15:07:46.626Z]             'reg_no': 'CSC-001',
+[2026-12-15T15:07:46.626Z]             'title': 'Lab 1',
+[2026-12-15T15:07:46.626Z]             'url': 'not-a-real-url' # Invalid!
+[2026-12-15T15:07:46.626Z]         })
+[2026-12-15T15:07:46.626Z]     
+[2026-12-15T15:07:46.626Z]         # Check that it was rejected and not saved
+[2026-12-15T15:07:46.626Z] >       assert b'Invalid submission URL' in response.data
+[2026-12-15T15:07:46.626Z] E       assert b'Invalid submission URL' in b'<!doctype html>\n<html lang=en>\n<title>Redirecting...</title>\n<h1>Redirecting...</h1>\n<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.\n'
+[2026-12-15T15:07:46.626Z] E        +  where b'<!doctype html>\n<html lang=en>\n<title>Redirecting...</title>\n<h1>Redirecting...</h1>\n<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.\n' = <WrapperTestResponse 189 bytes [302 FOUND]>.data
+[2026-12-15T15:07:46.626Z] 
+[2026-12-15T15:07:46.626Z] test_app.py:47: AssertionError
+[2026-12-15T15:07:46.626Z] - generated xml file: /home/jenkins/agent/workspace/sp23-bcs-015-assignment-pipeline/junit.xml -
+[2026-12-15T15:07:46.626Z] =========================== short test summary info ============================
+[2026-12-15T15:07:46.626Z] FAILED test_app.py::test_invalid_url - assert b'Invalid submission URL' in b'<!doctype html>\n<html lang=en>\n<title>Redirecting...</title>\n<h1>Redirecting...</h1>\n<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.\n'
+[2026-12-15T15:07:46.626Z]  +  where b'<!doctype html>\n<html lang=en>\n<title>Redirecting...</title>\n<h1>Redirecting...</h1>\n<p>You should be redirected automatically to the target URL: <a href="/">/</a>. If not, click the link.\n' = <WrapperTestResponse 189 bytes [302 FOUND]>.data
+[2026-12-15T15:07:46.626Z] ========================= 1 failed, 2 passed in 0.23s ==========================
+[Pipeline] }
+[2026-12-15T15:07:46.687Z] ERROR: script returned exit code 1
+[2026-12-15T15:07:46.688Z] Setting overall build result to FAILURE
+[Pipeline] // catchError
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Generate Report)
+[Pipeline] sh
+[2026-12-15T15:07:47.141Z] + .venv/bin/python build_report.py junit.xml report.json
+[2026-12-15T15:07:47.141Z] {
+[2026-12-15T15:07:47.141Z]   "status": "failed",
+[2026-12-15T15:07:47.141Z]   "counts": {
+[2026-12-15T15:07:47.141Z]     "total": 3,
+[2026-12-15T15:07:47.142Z]     "passed": 2,
+[2026-12-15T15:07:47.142Z]     "failed": 1,
+[2026-12-15T15:07:47.142Z]     "skipped": 0
+[2026-12-15T15:07:47.142Z]   },
+[2026-12-15T15:07:47.142Z]   "failures": [
+[2026-12-15T15:07:47.142Z]     {
+[2026-12-15T15:07:47.142Z]       "test": "test_invalid_url",
+[2026-12-15T15:07:47.142Z]       "class": "test_app",
+[2026-12-15T15:07:47.142Z]       "message": "assert b'Invalid submission URL' in b'<!doctype html>\\n<html lang=en>\\n<title>Redirecting...</title>\\n<h1>Redirecting...</h1>\\n<p>You should be redirected automatically to the target URL: <a href=\"/\">/</a>. If not, click the link.\\n'\n +  where b'<!doctype html>\\n<html lang=en>\\n<title>Redirecting...</title>\\n<h1>Redirecting...</h1>\\n<p>You should be redirected automatically to the target URL: <a href=\"/\">/</a>. If not, click the link.\\n' = <WrapperTestResponse 189 bytes [302 FOUND]>.data"
+[2026-12-15T15:07:47.142Z]     }
+[2026-12-15T15:07:47.142Z]   ],
+[2026-12-15T15:07:47.142Z]   "metadata": {
+[2026-12-15T15:07:47.142Z]     "job": "sp23-bcs-015-assignment-pipeline",
+[2026-12-15T15:07:47.142Z]     "build_number": "2",
+[2026-12-15T15:07:47.142Z]     "agent": "sp23-bcs-015-linux",
+[2026-12-15T15:07:47.142Z]     "branch": "origin/main",
+[2026-12-15T15:07:47.142Z]     "commit": "7832fe3af1e0c3928686402ede8c58d013d89aa6",
+[2026-12-15T15:07:47.142Z]     "generated_at": "2026-12-15T15:07:46.920686+00:00"
+[2026-12-15T15:07:47.142Z]   }
+[2026-12-15T15:07:47.142Z] }
+[Pipeline] sh
+[2026-12-15T15:07:47.489Z] + cat report.json
+[2026-12-15T15:07:47.489Z] {
+[2026-12-15T15:07:47.489Z]   "status": "failed",
+[2026-12-15T15:07:47.489Z]   "counts": {
+[2026-12-15T15:07:47.489Z]     "total": 3,
+[2026-12-15T15:07:47.489Z]     "passed": 2,
+[2026-12-15T15:07:47.489Z]     "failed": 1,
+[2026-12-15T15:07:47.489Z]     "skipped": 0
+[2026-12-15T15:07:47.489Z]   },
+[2026-12-15T15:07:47.489Z]   "failures": [
+[2026-12-15T15:07:47.490Z]     {
+[2026-12-15T15:07:47.490Z]       "test": "test_invalid_url",
+[2026-12-15T15:07:47.490Z]       "class": "test_app",
+[2026-12-15T15:07:47.490Z]       "message": "assert b'Invalid submission URL' in b'<!doctype html>\\n<html lang=en>\\n<title>Redirecting...</title>\\n<h1>Redirecting...</h1>\\n<p>You should be redirected automatically to the target URL: <a href=\"/\">/</a>. If not, click the link.\\n'\n +  where b'<!doctype html>\\n<html lang=en>\\n<title>Redirecting...</title>\\n<h1>Redirecting...</h1>\\n<p>You should be redirected automatically to the target URL: <a href=\"/\">/</a>. If not, click the link.\\n' = <WrapperTestResponse 189 bytes [302 FOUND]>.data"
+[2026-12-15T15:07:47.490Z]     }
+[2026-12-15T15:07:47.490Z]   ],
+[2026-12-15T15:07:47.490Z]   "metadata": {
+[2026-12-15T15:07:47.490Z]     "job": "sp23-bcs-015-assignment-pipeline",
+[2026-12-15T15:07:47.490Z]     "build_number": "2",
+[2026-12-15T15:07:47.490Z]     "agent": "sp23-bcs-015-linux",
+[2026-12-15T15:07:47.490Z]     "branch": "origin/main",
+[2026-12-15T15:07:47.490Z]     "commit": "7832fe3af1e0c3928686402ede8c58d013d89aa6",
+[2026-12-15T15:07:47.490Z]     "generated_at": "2026-12-15T15:07:46.920686+00:00"
+[2026-12-15T15:07:47.490Z]   }
+[2026-12-15T15:07:47.490Z] }
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Archive Artifacts)
+[Pipeline] archiveArtifacts
+[2026-12-15T15:07:47.705Z] Archiving artifacts
+[2026-12-15T15:07:47.717Z] Recording fingerprints
+[Pipeline] junit
+[2026-12-15T15:07:47.765Z] Recording test results
+[2026-12-15T15:07:47.793Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Send Report)
+[Pipeline] sh
+[2026-12-15T15:07:48.203Z] + curl --fail --silent --show-error -X POST http://host.docker.internal:5001/report -H Content-Type: application/json --data-binary @report.json
+[2026-12-15T15:07:48.213Z] Report saved successfully.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] fileExists
+[Pipeline] archiveArtifacts
+[2026-12-15T15:07:48.399Z] Archiving artifacts
+[2026-12-15T15:07:48.410Z] Recording fingerprints
+[Pipeline] sh
+[2026-12-15T15:07:48.718Z] + curl --fail --silent --show-error -X POST http://host.docker.internal:5001/report -H Content-Type: application/json --data-binary @report.json
+[2026-12-15T15:07:48.726Z] Report saved successfully.
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] echo
+[2026-12-15T15:07:48.806Z] Build FAILED; report generation and delivery were attempted.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: FAILURE

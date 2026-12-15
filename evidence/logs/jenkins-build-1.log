@@ -1,0 +1,246 @@
+Started
+Obtained Jenkinsfile from git https://github.com/zain41/submission-portal.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on sp23-bcs-015-linux in /home/jenkins/agent/workspace/sp23-bcs-015-assignment-pipeline
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository https://github.com/zain41/submission-portal.git
+ > git init /home/jenkins/agent/workspace/sp23-bcs-015-assignment-pipeline # timeout=10
+Fetching upstream changes from https://github.com/zain41/submission-portal.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/zain41/submission-portal.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url https://github.com/zain41/submission-portal.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+Checking out Revision 29ddba2e7959350ac41a9ec7ddbebfe5f961e6d7 (refs/remotes/origin/main)
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 29ddba2e7959350ac41a9ec7ddbebfe5f961e6d7 # timeout=10
+Commit message: "Add Jenkins Controller-Agent CI assignment"
+First time build. Skipping changelog.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+[2026-12-15T15:00:45.423Z] Selected Git installation does not exist. Using Default
+[2026-12-15T15:00:45.424Z] The recommended git tool is: NONE
+[2026-12-15T15:00:45.514Z] No credentials specified
+[2026-12-15T15:00:45.582Z] Fetching changes from the remote Git repository
+[2026-12-15T15:00:45.521Z]  > git rev-parse --resolve-git-dir /home/jenkins/agent/workspace/sp23-bcs-015-assignment-pipeline/.git # timeout=10
+[2026-12-15T15:00:45.603Z]  > git config remote.origin.url https://github.com/zain41/submission-portal.git # timeout=10
+[2026-12-15T15:00:45.621Z] Fetching upstream changes from https://github.com/zain41/submission-portal.git
+[2026-12-15T15:00:45.622Z]  > git --version # timeout=10
+[2026-12-15T15:00:45.627Z]  > git --version # 'git version 2.47.3'
+[2026-12-15T15:00:45.627Z]  > git fetch --tags --force --progress -- https://github.com/zain41/submission-portal.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-15T15:00:48.629Z] Checking out Revision 29ddba2e7959350ac41a9ec7ddbebfe5f961e6d7 (refs/remotes/origin/main)
+[2026-12-15T15:00:48.654Z] Commit message: "Add Jenkins Controller-Agent CI assignment"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Environment Check)
+[Pipeline] echo
+[2026-12-15T15:00:48.986Z] Job Name: sp23-bcs-015-assignment-pipeline
+[Pipeline] echo
+[2026-12-15T15:00:49.018Z] Build Number: 1
+[Pipeline] echo
+[2026-12-15T15:00:49.095Z] Agent Name: sp23-bcs-015-linux
+[Pipeline] sh
+[2026-12-15T15:00:48.621Z]  > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+[2026-12-15T15:00:48.632Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-15T15:00:48.636Z]  > git checkout -f 29ddba2e7959350ac41a9ec7ddbebfe5f961e6d7 # timeout=10
+[2026-12-15T15:00:50.082Z] + python3 --version
+[2026-12-15T15:00:50.082Z] Python 3.13.5
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Install Dependencies)
+[Pipeline] sh
+[2026-12-15T15:00:50.840Z] + python3 -m venv .venv
+[2026-12-15T15:00:55.071Z] + .venv/bin/python -m pip install --upgrade pip
+[2026-12-15T15:00:55.071Z] Requirement already satisfied: pip in ./.venv/lib/python3.13/site-packages (25.1.1)
+[2026-12-15T15:01:01.710Z] Collecting pip
+[2026-12-15T15:01:03.097Z]   Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+[2026-12-15T15:01:03.361Z] Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+[2026-12-15T15:01:42.219Z]    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 53.8 kB/s eta 0:00:00
+[2026-12-15T15:01:42.219Z] Installing collected packages: pip
+[2026-12-15T15:01:42.219Z]   Attempting uninstall: pip
+[2026-12-15T15:01:42.219Z]     Found existing installation: pip 25.1.1
+[2026-12-15T15:01:42.219Z]     Uninstalling pip-25.1.1:
+[2026-12-15T15:01:42.219Z]       Successfully uninstalled pip-25.1.1
+[2026-12-15T15:01:42.219Z] Successfully installed pip-26.3.1
+[2026-12-15T15:01:42.219Z] + .venv/bin/pip install -r requirements.txt
+[2026-12-15T15:01:43.625Z] Collecting flask (from -r requirements.txt (line 1))
+[2026-12-15T15:01:45.019Z]   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+[2026-12-15T15:01:46.429Z] Collecting pytest (from -r requirements.txt (line 2))
+[2026-12-15T15:01:46.693Z]   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+[2026-12-15T15:01:47.278Z] Collecting pytest-json-report (from -r requirements.txt (line 3))
+[2026-12-15T15:01:47.543Z]   Downloading pytest_json_report-1.5.0-py3-none-any.whl.metadata (15 kB)
+[2026-12-15T15:01:48.120Z] Collecting blinker>=1.9.0 (from flask->-r requirements.txt (line 1))
+[2026-12-15T15:01:48.385Z]   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+[2026-12-15T15:01:48.645Z] Collecting click>=8.1.3 (from flask->-r requirements.txt (line 1))
+[2026-12-15T15:01:48.910Z]   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+[2026-12-15T15:01:49.177Z] Collecting itsdangerous>=2.2.0 (from flask->-r requirements.txt (line 1))
+[2026-12-15T15:01:49.447Z]   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+[2026-12-15T15:01:49.714Z] Collecting jinja2>=3.1.2 (from flask->-r requirements.txt (line 1))
+[2026-12-15T15:01:50.290Z]   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+[2026-12-15T15:01:51.236Z] Collecting markupsafe>=2.1.1 (from flask->-r requirements.txt (line 1))
+[2026-12-15T15:01:51.499Z]   Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+[2026-12-15T15:01:52.081Z] Collecting werkzeug>=3.1.0 (from flask->-r requirements.txt (line 1))
+[2026-12-15T15:01:52.347Z]   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+[2026-12-15T15:01:52.616Z] Collecting iniconfig>=2 (from pytest->-r requirements.txt (line 2))
+[2026-12-15T15:01:52.877Z]   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+[2026-12-15T15:01:53.140Z] Collecting packaging>=24 (from pytest->-r requirements.txt (line 2))
+[2026-12-15T15:01:53.405Z]   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+[2026-12-15T15:01:53.666Z] Collecting pluggy<2,>=1.6 (from pytest->-r requirements.txt (line 2))
+[2026-12-15T15:01:53.932Z]   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+[2026-12-15T15:01:54.521Z] Collecting pygments>=2.15 (from pytest->-r requirements.txt (line 2))
+[2026-12-15T15:01:54.521Z]   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+[2026-12-15T15:01:55.103Z] Collecting pytest-metadata (from pytest-json-report->-r requirements.txt (line 3))
+[2026-12-15T15:01:56.049Z]   Downloading pytest_metadata-3.1.1-py3-none-any.whl.metadata (8.6 kB)
+[2026-12-15T15:01:56.625Z] Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+[2026-12-15T15:01:59.191Z] Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+[2026-12-15T15:02:04.496Z] Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+[2026-12-15T15:02:05.444Z] Downloading pytest_json_report-1.5.0-py3-none-any.whl (13 kB)
+[2026-12-15T15:02:06.021Z] Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+[2026-12-15T15:02:06.593Z] Downloading click-8.5.1-py3-none-any.whl (126 kB)
+[2026-12-15T15:02:08.519Z] Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+[2026-12-15T15:02:09.099Z] Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+[2026-12-15T15:02:09.675Z] Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+[2026-12-15T15:02:12.235Z] Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+[2026-12-15T15:02:13.185Z] Downloading packaging-26.4-py3-none-any.whl (140 kB)
+[2026-12-15T15:02:18.500Z] Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+[2026-12-15T15:02:57.291Z]    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 36.0 kB/s  0:00:33
+[2026-12-15T15:02:57.291Z] Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+[2026-12-15T15:02:57.291Z] Downloading pytest_metadata-3.1.1-py3-none-any.whl (11 kB)
+[2026-12-15T15:02:57.291Z] Installing collected packages: pygments, pluggy, packaging, markupsafe, itsdangerous, iniconfig, click, blinker, werkzeug, pytest, jinja2, pytest-metadata, flask, pytest-json-report
+[2026-12-15T15:02:57.291Z] 
+[2026-12-15T15:02:57.291Z] Successfully installed blinker-1.9.0 click-8.5.1 flask-3.1.3 iniconfig-2.3.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 pytest-json-report-1.5.0 pytest-metadata-3.1.1 werkzeug-3.1.9
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] catchError
+[Pipeline] {
+[Pipeline] sh
+[2026-12-15T15:02:57.806Z] + .venv/bin/pytest -v --junitxml=junit.xml
+[2026-12-15T15:02:58.066Z] ============================= test session starts ==============================
+[2026-12-15T15:02:58.066Z] platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/jenkins/agent/workspace/sp23-bcs-015-assignment-pipeline/.venv/bin/python
+[2026-12-15T15:02:58.066Z] cachedir: .pytest_cache
+[2026-12-15T15:02:58.066Z] metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'metadata': '3.1.1', 'json-report': '1.5.0'}, 'CI': 'true', 'BUILD_NUMBER': '1', 'BUILD_ID': '1', 'BUILD_URL': 'http://localhost:8080/job/sp23-bcs-015-assignment-pipeline/1/', 'NODE_NAME': 'sp23-bcs-015-linux', 'JOB_NAME': 'sp23-bcs-015-assignment-pipeline', 'BUILD_TAG': 'jenkins-sp23-bcs-015-assignment-pipeline-1', 'EXECUTOR_NUMBER': '0', 'JENKINS_URL': 'http://localhost:8080/', 'JAVA_HOME': '/opt/java/openjdk', 'WORKSPACE': '/home/jenkins/agent/workspace/sp23-bcs-015-assignment-pipeline', 'GIT_COMMIT': '29ddba2e7959350ac41a9ec7ddbebfe5f961e6d7', 'GIT_URL': 'https://github.com/zain41/submission-portal.git', 'GIT_BRANCH': 'origin/main'}
+[2026-12-15T15:02:58.066Z] rootdir: /home/jenkins/agent/workspace/sp23-bcs-015-assignment-pipeline
+[2026-12-15T15:02:58.066Z] plugins: metadata-3.1.1, json-report-1.5.0
+[2026-12-15T15:02:58.066Z] collecting ... collected 3 items
+[2026-12-15T15:02:58.066Z] 
+[2026-12-15T15:02:58.066Z] test_app.py::test_valid_submission PASSED                                [ 33%]
+[2026-12-15T15:02:58.066Z] test_app.py::test_missing_registration_number PASSED                     [ 66%]
+[2026-12-15T15:02:58.067Z] test_app.py::test_invalid_url PASSED                                     [100%]
+[2026-12-15T15:02:58.067Z] 
+[2026-12-15T15:02:58.067Z] - generated xml file: /home/jenkins/agent/workspace/sp23-bcs-015-assignment-pipeline/junit.xml -
+[2026-12-15T15:02:58.067Z] ============================== 3 passed in 0.17s ===============================
+[Pipeline] }
+[Pipeline] // catchError
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Generate Report)
+[Pipeline] sh
+[2026-12-15T15:02:58.795Z] + .venv/bin/python build_report.py junit.xml report.json
+[2026-12-15T15:02:58.795Z] {
+[2026-12-15T15:02:58.795Z]   "status": "passed",
+[2026-12-15T15:02:58.795Z]   "counts": {
+[2026-12-15T15:02:58.795Z]     "total": 3,
+[2026-12-15T15:02:58.795Z]     "passed": 3,
+[2026-12-15T15:02:58.795Z]     "failed": 0,
+[2026-12-15T15:02:58.795Z]     "skipped": 0
+[2026-12-15T15:02:58.795Z]   },
+[2026-12-15T15:02:58.795Z]   "failures": [],
+[2026-12-15T15:02:58.795Z]   "metadata": {
+[2026-12-15T15:02:58.795Z]     "job": "sp23-bcs-015-assignment-pipeline",
+[2026-12-15T15:02:58.795Z]     "build_number": "1",
+[2026-12-15T15:02:58.795Z]     "agent": "sp23-bcs-015-linux",
+[2026-12-15T15:02:58.795Z]     "branch": "origin/main",
+[2026-12-15T15:02:58.795Z]     "commit": "29ddba2e7959350ac41a9ec7ddbebfe5f961e6d7",
+[2026-12-15T15:02:58.796Z]     "generated_at": "2026-12-15T15:02:58.596436+00:00"
+[2026-12-15T15:02:58.796Z]   }
+[2026-12-15T15:02:58.796Z] }
+[Pipeline] sh
+[2026-12-15T15:02:59.132Z] + cat report.json
+[2026-12-15T15:02:59.132Z] {
+[2026-12-15T15:02:59.132Z]   "status": "passed",
+[2026-12-15T15:02:59.132Z]   "counts": {
+[2026-12-15T15:02:59.132Z]     "total": 3,
+[2026-12-15T15:02:59.132Z]     "passed": 3,
+[2026-12-15T15:02:59.132Z]     "failed": 0,
+[2026-12-15T15:02:59.132Z]     "skipped": 0
+[2026-12-15T15:02:59.132Z]   },
+[2026-12-15T15:02:59.132Z]   "failures": [],
+[2026-12-15T15:02:59.132Z]   "metadata": {
+[2026-12-15T15:02:59.132Z]     "job": "sp23-bcs-015-assignment-pipeline",
+[2026-12-15T15:02:59.132Z]     "build_number": "1",
+[2026-12-15T15:02:59.132Z]     "agent": "sp23-bcs-015-linux",
+[2026-12-15T15:02:59.132Z]     "branch": "origin/main",
+[2026-12-15T15:02:59.132Z]     "commit": "29ddba2e7959350ac41a9ec7ddbebfe5f961e6d7",
+[2026-12-15T15:02:59.132Z]     "generated_at": "2026-12-15T15:02:58.596436+00:00"
+[2026-12-15T15:02:59.132Z]   }
+[2026-12-15T15:02:59.133Z] }
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Archive Artifacts)
+[Pipeline] archiveArtifacts
+[2026-12-15T15:02:59.317Z] Archiving artifacts
+[2026-12-15T15:02:59.692Z] Recording fingerprints
+[Pipeline] junit
+[2026-12-15T15:02:59.779Z] Recording test results
+[2026-12-15T15:03:01.881Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Send Report)
+[Pipeline] sh
+[2026-12-15T15:03:02.288Z] + curl --fail --silent --show-error -X POST http://host.docker.internal:5001/report -H Content-Type: application/json --data-binary @report.json
+[2026-12-15T15:03:02.303Z] Report saved successfully.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] fileExists
+[Pipeline] archiveArtifacts
+[2026-12-15T15:03:02.748Z] Archiving artifacts
+[2026-12-15T15:03:02.757Z] Recording fingerprints
+[Pipeline] sh
+[2026-12-15T15:03:03.063Z] + curl --fail --silent --show-error -X POST http://host.docker.internal:5001/report -H Content-Type: application/json --data-binary @report.json
+[2026-12-15T15:03:03.073Z] Report saved successfully.
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] echo
+[2026-12-15T15:03:03.188Z] Build PASSED.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

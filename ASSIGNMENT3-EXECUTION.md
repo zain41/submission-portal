@@ -1,84 +1,46 @@
-# CSC418 Assignment 3 — Execution Record
+﻿# CSC418 Assignment 3 — Execution Record
 
-Student environment: `SP23-BCS-015`
+Student environment: `SP23-BCS-015`  
+Date: 15 December 2026
 
-Date checked: 15 December 2026
+This document records the completed portal, Docker, GitHub, and Jenkins practical. Task 1 includes a browser screenshot; command output and Jenkins build logs document the remaining operational steps.
 
-This record describes work verified in the `submission_portal` project and its local Docker environment. Jenkins builds and GitHub pushes are explicitly distinguished from local test runs.
-
-## Results by assignment task
+## Results
 
 | Task | Result | Evidence |
 | --- | --- | --- |
-| 1. Run the portal | Verified locally. The portal opened and its three provided tests passed. | `evidence/screenshots/task1-portal.png`, `evidence/logs/corrected-run.txt` |
-| 2. GitHub project | Existing Git repository and remote found. Jenkins documentation and pipeline files are prepared locally; the changes are not committed or pushed. | `README.md`, `git status` in the repository |
-| 3. Controller and Agent | Separate containers are running with resource limits and separate persistent volumes. Built-in executors are zero. The Agent node is connected with one executor and Python/curl installed. | `evidence/logs/docker-architecture.txt`, `docker-limits-volumes.txt`, `jenkins-agent-online.txt` |
-| 4. Pipeline | Jenkinsfile implements the requested stages and failure-reporting flow. It has not run in Jenkins because it is not yet on GitHub and no Pipeline job exists yet. | `Jenkinsfile`, `build_report.py` |
-| 5. Workflow demonstration | Container separation, limits, volumes, zero Controller executors, connected Agent, resource monitoring, and host receiver reachability from the Agent were checked. Queueing, Jenkins artifacts/build history, and Agent reconnection during a queued build remain unverified because the Pipeline job does not exist yet. | `evidence/logs/` and `test-report.json` |
-| 6. Pass/fail/corrected demonstration | Verified locally with real pytest runs and JSON generation. No Jenkins or GitHub failure/correction builds were run. | `evidence/logs/intentional-failure.txt`, `corrected-run.txt`, `demo-failing-report.json`, `corrected-report.txt` |
+| 1. Run portal and tests | Flask portal opened locally; all 3 provided tests passed. | `evidence/screenshots/task1-portal.png`, `evidence/logs/corrected-run.txt` |
+| 2. GitHub project | Assignment files committed and pushed to `main`. | [GitHub repository](https://github.com/zain41/submission-portal), commits below |
+| 3. Controller and Agent | Separate limited containers, persistent volumes, Controller with zero executors, connected one-executor Agent. | `evidence/logs/docker-architecture.txt`, `docker-limits-volumes.txt`, `jenkins-agent-online.txt` |
+| 4. Pipeline/report | Jenkins pipeline ran on the labeled Agent; JUnit and JSON reports were archived and posted to the host receiver. | `Jenkinsfile`, `build_report.py`, Jenkins logs below |
+| 5. Workflow demonstration | SCM polling, offline Agent queue, restart/dequeue, artifact retention, and resource use were observed. | `jenkins-queue-agent-offline.txt`, Jenkins build logs, `docker-stats.txt` |
+| 6. Pass/fail/recovery | Jenkins #1 passed, #2 failed on the intentional URL-validation defect, #3 passed after correction, and #4 passed after queued Agent recovery. | `jenkins-build-1.log`, `jenkins-build-2.log`, build 3/4 records and receiver reports |
 
-## Task 1 — Portal and tests
+## GitHub revisions and Jenkins results
 
-The existing Flask portal was run at `http://127.0.0.1:5000`. The browser screenshot is `evidence/screenshots/task1-portal.png`. Tests use the actual `test_app.py` and the project's virtual environment.
+Repository: <https://github.com/zain41/submission-portal> (branch `main`).
 
-The unchanged application passed all three provided tests:
+| Jenkins build | Revision | Result | Test result |
+| --- | --- | --- | --- |
+| #1 | `29ddba2` | SUCCESS | 3 passed, 0 failed |
+| #2 | `7832fe3` | FAILURE | Intentional defect: 2 passed, 1 failed (`test_invalid_url`) |
+| #3 | `af7542b` | SUCCESS | Correction: 3 passed, 0 failed |
+| #4 | `df783dc` | SUCCESS | Queued while Agent offline, resumed after Agent restart; 3 passed, 0 failed |
 
-```text
-test_valid_submission       PASSED
-test_missing_registration_number PASSED
-test_invalid_url            PASSED
-3 passed
-```
+Jenkins SCM polling detected each pushed revision. Build #2 still generated, archived, and delivered its failure report. The receiver retains per-build JSON in `reports/`; Jenkins retains `junit.xml` and `report.json` artifacts per build. Build #4 archived both artifacts and delivered the report successfully.
 
-The test output is in `evidence/logs/corrected-run.txt`. JUnit output is in `junit.xml`.
+## Docker and queue demonstration
 
-## Task 2 — GitHub project
+The Controller container is `sp23-bcs-015-jenkins-controller` (2 CPUs, 2 GiB memory) and the Agent is `sp23-bcs-015-jenkins-agent` (1 CPU, 1 GiB). Each has its own persistent volume. The Controller has zero built-in executors. Agent node `sp23-bcs-015-linux` has one executor and runs Python, pip, venv, and curl. SSH key authentication is configured over the private Docker network.
 
-The local `origin` remote is `https://github.com/zain41/submission-portal.git`, branch `main`. The working tree now contains the Jenkins pipeline, agent Dockerfile, JSON report generator, updated host receiver, and Jenkins-specific README. They remain local and uncommitted, so the public remote does not yet contain this assignment work.
+For build #4, the Agent was stopped while Jenkins remained running. The SCM poll scheduled the build; its log recorded “Still waiting to schedule task” and that the Agent was offline. After the Agent restarted, Jenkins assigned the queued build and it completed successfully. See `evidence/logs/jenkins-queue-agent-offline.txt` and the Jenkins #4 log.
 
-## Task 3 — Docker Controller and Agent
+Container limits, volumes, online state, and a `docker stats` sample are saved in `evidence/logs/`. The host receiver listens on port 5001 and the Agent delivered reports through `host.docker.internal`.
 
-Docker Desktop is running. The containers are:
+## Local portal and isolated failure check
 
-- `sp23-bcs-015-jenkins-controller`, Jenkins LTS, 2 CPUs / 2 GiB, persistent Jenkins home.
-- `sp23-bcs-015-jenkins-agent`, custom SSH Agent image with Python 3.13, venv support, pip, and curl; 1 CPU / 1 GiB, separate persistent workspace.
-- Docker network: `submission_portal_sp23-bcs-015-net`.
+The portal was run at `http://127.0.0.1:5000`; screenshot: `evidence/screenshots/task1-portal.png`. The provided test suite passed all three tests. The intentional defect was confined to a temporary copy so it did not damage the final application. Both the isolated local failure and the real Jenkins failure are documented in `evidence/logs/intentional-failure.txt` and the Jenkins #2 log.
 
-Jenkins Controller configuration reports `<numExecutors>0</numExecutors>`. The node `sp23-bcs-015-linux` is saved with one executor, exclusive label, and workspace `/home/jenkins/agent`. A dedicated Ed25519 SSH credential is stored in Jenkins and the Agent is connected and online. The Controller's job folder is empty.
+## Evidence and reproduction
 
-The current memory/CPU sample and container mounts/limits are recorded under `evidence/logs/`.
-
-## Task 4 — Pipeline and JSON report
-
-`Jenkinsfile` targets `sp23-bcs-015-linux`, polls SCM, checks out source, prints job/build/agent details, installs Python dependencies, runs pytest into JUnit XML, and catches test failures so report generation and delivery can continue. It archives `junit.xml` and `report.json` and posts the report to `http://host.docker.internal:5001/report`.
-
-`build_report.py` derives the total, passed, failed, and skipped counts from actual JUnit results and includes any failing test names. The host receiver listens on `0.0.0.0:5001`, saves the latest report to `test-report.json`, and keeps per-build files in `reports/`.
-
-The receiver accepted both a host POST and a POST made from the Agent container to `host.docker.internal`. The final `test-report.json` is the corrected passing report (`3 passed, 0 failed`).
-
-## Task 5 — Workflow and architecture evidence
-
-The Controller and Agent were confirmed as separate running containers. Resource limits, persistent volumes, zero Controller executors, Agent Python availability, and Docker resource usage are recorded in:
-
-- `evidence/logs/docker-architecture.txt`
-- `evidence/logs/docker-limits-volumes.txt`
-- `evidence/logs/docker-stats.txt`
-- `evidence/logs/jenkins-current-state.txt`
-
-The Agent is connected, but there is no Pipeline job to queue and Jenkins has no build history or archived artifacts for this assignment yet. Those demonstrations must follow after the Jenkinsfile is pushed and the Pipeline job is created.
-
-## Task 6 — Passing, failing, corrected results
-
-The failure was created in an isolated temporary copy under `C:\temp\a3-failing-demo`; the working application was not damaged. The defect made `is_valid_url()` accept every string. The actual pytest run reported `2 passed, 1 failed`, with `test_invalid_url` failing. `build_report.py` created a failed JSON report, and the receiver saved it as `reports/demo-failing-failed.json`.
-
-The unmodified project was then run again and reported `3 passed, 0 failed`. Its passed report was sent through the host receiver and from the Agent container. Logs and JSON are retained in `evidence/logs/` and `reports/`.
-
-These are local verification runs; they are not Jenkins build numbers and do not substitute for the assignment's required GitHub-triggered Jenkins pass/fail/correction sequence.
-
-## Remaining steps for the full Jenkins demonstration
-
-1. Push the prepared project files to the GitHub `main` branch, then create Pipeline job `sp23-bcs-015-assignment-pipeline` from SCM using `Jenkinsfile`.
-3. Run and capture a Jenkins passing build, an intentionally failing pushed revision with a received report, and a corrected passing revision.
-4. Capture Jenkins artifacts/build history, Agent-offline queue, Agent restart/dequeue, and `docker stats` screenshots.
-
-Jenkins is available at `http://localhost:8080`. Its existing admin account is protected by Jenkins authentication; no username/password or active browser session was available in the workspace. The local changes are ready for review, but the external GitHub push has not been made.
+See `README.md` for setup and run instructions. The Jenkinsfile polls `main`, installs requirements in the Agent virtual environment, runs pytest, parses JUnit results into JSON, archives both reports, and posts JSON to the host receiver. Jenkins is available at `http://localhost:8080` while the local Docker environment is running.
