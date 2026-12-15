@@ -90,3 +90,5 @@ After running tests with JUnit output, the report can also be created manually:
 pytest -v --junitxml=junit.xml
 python build_report.py junit.xml report.json
 ```
+
+See [ASSIGNMENT3-EXECUTION.md](ASSIGNMENT3-EXECUTION.md) and `evidence/` for the recorded practical results.
