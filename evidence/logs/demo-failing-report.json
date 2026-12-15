@@ -1,0 +1,24 @@
+{
+  "status": "failed",
+  "counts": {
+    "total": 3,
+    "passed": 2,
+    "failed": 1,
+    "skipped": 0
+  },
+  "failures": [
+    {
+      "test": "test_invalid_url",
+      "class": "test_app",
+      "message": "assert b'Invalid submission URL' in b'<!doctype html>\\n<html lang=en>\\n<title>Redirecting...</title>\\n<h1>Redirecting...</h1>\\n<p>You should be redirected automatically to the target URL: <a href=\"/\">/</a>. If not, click the link.\\n'\n +  where b'<!doctype html>\\n<html lang=en>\\n<title>Redirecting...</title>\\n<h1>Redirecting...</h1>\\n<p>You should be redirected automatically to the target URL: <a href=\"/\">/</a>. If not, click the link.\\n' = <WrapperTestResponse 189 bytes [302 FOUND]>.data"
+    }
+  ],
+  "metadata": {
+    "job": "local-defect-demonstration",
+    "build_number": "demo-failing",
+    "agent": "local",
+    "branch": "",
+    "commit": "",
+    "generated_at": "2026-12-15T14:18:21.764134+00:00"
+  }
+}

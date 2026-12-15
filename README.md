@@ -1,208 +1,92 @@
-# Assignment Submission Portal
+# Assignment Submission Portal — Jenkins CI
 
-A Flask-based assignment submission portal that allows students to submit assignment URLs. The project includes automated testing using pytest, a GitHub Actions CI pipeline, automatic JSON test reporting to a local machine, and conditional GitHub Pages deployment.
+CSC418 DevOps for Cloud Computing, Assignment 3. This repository contains the provided Flask portal, its pytest checks, a Jenkins Controller–Agent pipeline, a JSON report generator, and a host-side report receiver.
 
-## Prerequisites
+GitHub repository: <https://github.com/zain41/submission-portal>
 
-- Python 3.10 or higher
-- Git
-- GitHub account
-- ngrok (installed and authenticated)
+## Components and naming
 
-## 1. How to Run the Application
+All Jenkins and Docker resources use the registration prefix `sp23-bcs-015`:
 
-Follow these steps to run the portal locally.
+| Component | Name |
+| --- | --- |
+| Controller container | `sp23-bcs-015-jenkins-controller` |
+| Agent container | `sp23-bcs-015-jenkins-agent` |
+| Agent node and label | `sp23-bcs-015-linux` |
+| Jenkins job | `sp23-bcs-015-assignment-pipeline` |
+| Docker network | `submission_portal_sp23-bcs-015-net` |
+| Controller volume | `submission_portal_sp23-bcs-015-jenkins-home` |
+| Agent workspace volume | `submission_portal_sp23-bcs-015-agent-workspace` |
 
-**Step 1: Clone the repository**
+The Controller uses two CPUs and 2 GiB of memory. The Agent uses one CPU and 1 GiB. The Controller stores Jenkins configuration and build history in its own persistent volume; the Agent has a separate workspace volume. The Controller has zero built-in executors, and the Agent has one executor.
 
-```bash
-git clone https://github.com/zain41/submission-portal.git
-cd submission-portal
-```
+The Agent's SSH port is exposed only to the private Docker network. The Windows bind mount for `authorized_keys` reports permissive Unix mode bits, so the Agent image sets `StrictModes no`; SSH public-key authentication remains required.
 
-**Step 2: Create a virtual environment**
+## Run the portal and tests on Windows
 
-```bash
-python -m venv .venv
-```
-
-**Step 3: Activate the virtual environment**
-
-For Windows PowerShell:
+From PowerShell in the repository directory:
 
 ```powershell
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-For Git Bash:
-
-```bash
-source .venv/Scripts/activate
-```
-
-**Step 4: Install dependencies**
-
-```bash
-pip install -r requirements.txt
-```
-
-**Step 5: Start the Flask application**
-
-```bash
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open the application in your browser using the local URL displayed by Flask, usually:
+Open `http://127.0.0.1:5000`. The portal accepts name, registration number, assignment title, and an HTTP(S) submission URL. Run the automated tests in another terminal:
 
-```text
-http://127.0.0.1:5000
+```powershell
+.\.venv\Scripts\Activate.ps1
+pytest -v
 ```
 
-## 2. How to Run Automated Tests
+## Start the host report receiver
 
-The project uses pytest to test the assignment submission functionality.
+Start this outside Docker before running a Jenkins build:
 
-**Run all tests:**
-
-```bash
-pytest
+```powershell
+.\.venv\Scripts\python.exe receiver.py
 ```
 
-The following test cases are included:
+It listens on `0.0.0.0:5001` and accepts `POST /report`. The Agent posts to `http://host.docker.internal:5001/report`. The latest report is written to `test-report.json`; each build is also retained as `reports/<build>-<status>.json`.
 
-1. Valid Submission: Checks whether a complete submission is successfully saved.
-2. Missing Registration Number: Checks whether the application rejects submissions with a missing registration number.
-3. Invalid Submission URL: Checks whether an invalid URL is rejected and not saved.
+## Start Jenkins with Docker Compose
 
-The pytest-json-report package is used to generate test results in JSON format.
+Docker Desktop must be running. From the repository directory:
 
-To generate a JSON test report manually:
-
-```bash
-pytest --json-report --json-report-file=report.json
+```powershell
+docker compose up -d --build
+docker compose ps
 ```
 
-## 3. How to Start the Local JSON Report Receiver
+Open `http://localhost:8080`. Configure the built-in node with zero executors. Configure a permanent SSH agent named and labeled `sp23-bcs-015-linux`, with one executor and remote root `/home/jenkins/agent`. Use the mounted key pair in `sp23-bcs-015-agent-keys` for the SSH credential, host `sp23-bcs-015-jenkins-agent`, port 22, and known-host verification. The agent image installs Python, pip, venv support, and curl for the pipeline.
 
-The project includes a custom HTTP receiver that accepts test reports from GitHub Actions and saves them locally.
+Create a Pipeline job named `sp23-bcs-015-assignment-pipeline`, select “Pipeline script from SCM”, set Git to this repository's GitHub URL and branch `*/main`, and use `Jenkinsfile` as the script path. The Jenkinsfile polls SCM every two minutes. A push to the configured branch triggers the next poll.
 
-**Step 1: Open another terminal in the project directory.**
+To stop or restart only the Agent while keeping the Controller up:
 
-**Step 2: Start the receiver:**
-
-```bash
-python receiver.py
+```powershell
+docker stop sp23-bcs-015-jenkins-agent
+docker start sp23-bcs-015-jenkins-agent
 ```
 
-The receiver will listen on:
+Trigger a build while the Agent is stopped to observe the queue; restarting it lets Jenkins assign the queued work. Monitor resource use with:
 
-```text
-http://localhost:8000
+```powershell
+docker stats --no-stream sp23-bcs-015-jenkins-controller sp23-bcs-015-jenkins-agent
 ```
 
-Keep this terminal running while the CI pipeline executes.
+## Pipeline stages and evidence
 
-When a report is received successfully, it will automatically be saved as:
+The `Jenkinsfile` checks out the triggering revision, prints job/build/agent details, installs requirements in an agent-side virtual environment, and runs pytest with JUnit XML output. `catchError` records test failures while allowing report generation, artifact archiving, and report delivery to continue. `build_report.py` derives passed, failed, and skipped counts and failing test names from the actual JUnit results. Jenkins archives both `junit.xml` and `report.json`; the receiver stores the received JSON locally.
 
-```text
-test-report.json
+For the required failure and recovery demonstration, first run the unchanged application and record the passing build. Then introduce a temporary defect in URL validation, push it to the configured branch, and verify that tests fail while the report is still received and archived. Revert the defect, push the correction, and verify the next build passes. Keep screenshots of the Controller/Agent configuration, build stages, archived artifacts, received reports, Agent-offline queue, Agent reconnection, and `docker stats` output in the submission evidence folder.
+
+## Local report generation
+
+After running tests with JUnit output, the report can also be created manually:
+
+```powershell
+pytest -v --junitxml=junit.xml
+python build_report.py junit.xml report.json
 ```
-
-## 4. Configure ngrok Tunnel
-
-GitHub Actions runs on a remote server, so it cannot directly access localhost on your computer.
-
-ngrok is used to forward requests from GitHub Actions to the local report receiver.
-
-**Step 1: Start the receiver first:**
-
-```bash
-python receiver.py
-```
-
-**Step 2: Open another terminal and start ngrok:**
-
-```bash
-ngrok http 8000
-```
-
-**Step 3: Copy the HTTPS forwarding URL generated by ngrok.**
-
-Configure this URL in the GitHub Actions workflow or the corresponding GitHub repository secret used by your project.
-
-Keep both the receiver and ngrok running during the demonstration.
-
-## 5. GitHub Actions CI Pipeline
-
-The project uses GitHub Actions for Continuous Integration.
-
-Whenever code is pushed to the configured repository branch, the workflow:
-
-1. Checks out the latest repository code.
-2. Sets up the Python environment.
-3. Installs project dependencies.
-4. Executes automated pytest tests.
-5. Generates the JSON test report.
-6. Adds repository and pipeline information, including the commit SHA, branch, run ID, and timestamp.
-7. Sends the completed report to the local HTTP receiver.
-8. Saves the received report as test-report.json.
-9. Automatically emails the JSON report to the developer for both passing and failing runs using GitHub Secrets.
-
-The pipeline records both successful and failed test executions.
-
-## 6. Conditional GitHub Pages Deployment
-
-The project includes a static frontend inside the `docs/` directory.
-
-GitHub Pages is used to publish the static version of the application.
-
-The deployment job depends on the successful completion of the test job.
-
-If all tests pass, the deployment job runs and publishes the updated website.
-
-If any test fails, deployment is skipped, and the previously published version remains unchanged.
-
-Live Demo:
-
-https://zain41.github.io/submission-portal/
-
-## 7. Project Structure
-
-```text
-submission-portal/
-│
-├── app.py
-├── test_app.py
-├── receiver.py
-├── requirements.txt
-├── README.md
-│
-├── docs/
-│
-└── .github/
-    └── workflows/
-        └── ci.yml
-```
-
-## 8. Technologies Used
-
-- Python – Main programming language.
-- Flask – Web application framework.
-- HTML, CSS, JavaScript – Frontend development.
-- pytest – Automated testing.
-- pytest-json-report – JSON test report generation.
-- GitHub – Source code management.
-- GitHub Actions – Continuous Integration and deployment.
-- ngrok – Secure tunnel for forwarding CI reports.
-- GitHub Pages – Static website hosting.
-- dawidd6/action-send-mail – Automated email reporting.
-
-## 9. GitHub Repository
-
-Repository:
-
-https://github.com/zain41/submission-portal
-
-Live Application:
-
-https://zain41.github.io/submission-portal/

@@ -1,0 +1,49 @@
+services:
+  sp23-bcs-015-jenkins-controller:
+    image: jenkins/jenkins:lts-jdk17
+    container_name: sp23-bcs-015-jenkins-controller
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - sp23-bcs-015-jenkins-home:/var/jenkins_home
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+    networks:
+      - sp23-bcs-015-net
+
+  sp23-bcs-015-jenkins-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    image: sp23-bcs-015-jenkins-agent:latest
+    container_name: sp23-bcs-015-jenkins-agent
+    restart: unless-stopped
+    expose:
+      - "22"
+    volumes:
+      - sp23-bcs-015-agent-workspace:/home/jenkins/agent
+      - ./sp23-bcs-015-agent-keys:/home/jenkins/.ssh:ro
+    environment:
+      - SSH_PUBLIC_KEY_DIR=/home/jenkins/.ssh
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1G
+    networks:
+      - sp23-bcs-015-net
+
+networks:
+  sp23-bcs-015-net:
+    driver: bridge
+
+volumes:
+  sp23-bcs-015-jenkins-home:
+    driver: local
+  sp23-bcs-015-agent-workspace:
+    driver: local

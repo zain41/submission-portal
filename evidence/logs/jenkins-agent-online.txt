@@ -1,0 +1,4 @@
+﻿/var/jenkins_home/logs/slaves/sp23-bcs-015-linux/slave.log:67:Agent successfully connected and online
+/var/jenkins_home/logs/slaves/sp23-bcs-015-linux/slave.log.3:66:Agent successfully connected and online
+/var/jenkins_home/logs/slaves/sp23-bcs-015-linux/slave.log.1:67:Agent successfully connected and online
+/var/jenkins_home/logs/slaves/sp23-bcs-015-linux/slave.log.2:67:Agent successfully connected and online

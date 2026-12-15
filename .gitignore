@@ -4,3 +4,13 @@ __pycache__/
 .pytest_cache/
 test-report.json
 .DS_Store
+
+# Add these for Jenkins/Docker
+sp23-bcs-015-agent-keys/
+report.json
+junit.xml
+reports/
+receiver-run.log
+receiver-run.err
+evidence/logs/portal.log
+evidence/logs/portal.err

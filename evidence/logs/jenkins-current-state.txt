@@ -1,0 +1,4 @@
+﻿5:  <numExecutors>0</numExecutors>
+12:    <credentialsId>sp23-bcs-015-agent-ssh</credentialsId>
+6:  <numExecutors>1</numExecutors>
+Pipeline jobs directory is empty.
